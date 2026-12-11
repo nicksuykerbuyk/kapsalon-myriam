@@ -39,10 +39,8 @@ const slideshow = images.length > 1;
     {button && <p class="hero__actions"><a class="btn btn--primary" href={button.href}>{button.label}</a></p>}
   </div>
   {slideshow && (
-    <div class="hero__dots" role="group" aria-label="Foto kiezen">
-      {images.map((_, i) => (
-        <button type="button" class:list={['hero__dot', { 'is-active': i === 0 }]} aria-label={`Foto ${i + 1}`} aria-pressed={i === 0 ? 'true' : 'false'} data-hero-dot={i}></button>
-      ))}
+    <div class="hero__dots" aria-hidden="true">
+      {images.map((_, i) => <span class:list={['hero__dot', { 'is-active': i === 0 }]} data-hero-dot={i}></span>)}
     </div>
   )}
 </section>
@@ -50,7 +48,7 @@ const slideshow = images.length > 1;
 <script>
   document.querySelectorAll<HTMLElement>('[data-hero-slideshow]').forEach((hero) => {
     const slides = Array.from(hero.querySelectorAll<HTMLElement>('.hero__img'));
-    const dots = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
+    const dots = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-dot]'));
     let current = 0;
     let timer: number | undefined;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,17 +56,13 @@ const slideshow = images.length > 1;
     const show = (i: number) => {
       current = (i + slides.length) % slides.length;
       slides.forEach((s, n) => s.classList.toggle('is-active', n === current));
-      dots.forEach((d, n) => {
-        d.classList.toggle('is-active', n === current);
-        d.setAttribute('aria-pressed', String(n === current));
-      });
+      dots.forEach((d, n) => d.classList.toggle('is-active', n === current));
     };
     const start = () => {
       if (reduce) return;
       window.clearInterval(timer);
       timer = window.setInterval(() => show(current + 1), 6000);
     };
-    dots.forEach((d, n) => d.addEventListener('click', () => { show(n); start(); }));
     start();
   });
 </script>
@@ -93,13 +87,10 @@ const slideshow = images.length > 1;
   .hero__lede { max-width: 33rem; margin-inline: auto; }
   .hero__actions { margin-top: var(--space-l); }
   .hero__dots { position: absolute; bottom: var(--space-s); left: 50%; transform: translateX(-50%); display: flex; gap: 0.25rem; }
-  .hero__dot {
-    width: 1.5rem; height: 1.5rem; padding: 0; border: 0; background: none; cursor: pointer;
-    display: grid; place-items: center;
-  }
+  .hero__dot { width: 1.5rem; height: 1.5rem; display: grid; place-items: center; }
   .hero__dot::before {
     content: ''; width: 0.6rem; height: 0.6rem; border-radius: 50%;
     background: var(--color-dark-contrast); opacity: 0.5; transition: opacity 0.2s;
   }
-  .hero__dot.is-active::before, .hero__dot:hover::before { opacity: 1; }
+  .hero__dot.is-active::before { opacity: 1; }
 </style>
