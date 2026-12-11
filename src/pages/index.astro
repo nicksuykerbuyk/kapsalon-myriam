@@ -1,20 +1,141 @@
 ---
-/**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
- */
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import MediaText from '../components/sections/MediaText.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import { fotos, galerij } from '../data/fotos';
+import { site } from '../site.config';
+
+const cards = [
+  { label: 'Prijslijst', link: 'Zie prijzen', href: '/prijslijst/', image: fotos.uithangbord },
+  { label: 'Producten', link: 'Zie producten', href: '/producten/', image: fotos.winkelrek },
+];
+const notice = site.notice;
 ---
 
-<BaseLayout noindex>
-  <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
+<BaseLayout>
+  <PageHero
+    size="large"
+    title="Kapsalon Myriam - Jouw kapster in Essen en omstreken"
+    lede="Welkom bij Kapsalon Myriam Raymakers in Essen — waar vakmanschap, de nieuwste trends en persoonlijke service samenkomen voor een look die bij je past."
+    images={[fotos.wasplaatsen, fotos.lachen, fotos.inkom]}
+    button={{ label: 'Reserveren', href: '/contact/' }}
+  />
+
+  <MediaText eyebrow="Over ons" title="Wie zijn wij" image={fotos.team} button={{ label: 'Afspraak maken', href: '/contact/' }}>
+    <p>Kapsalon Myriam Raymakers is al verschillende jaren een gekende zaak in Essen.</p>
+    <p>
+      Klanten worden er vriendelijk ontvangen en professioneel behandeld. Myriam vindt het belangrijk dat het team op de
+      hoogte is en blijft van de nieuwste haartrends en volgt daarom samen met Cindy elk jaar verschillende cursussen waar
+      nieuwe technieken aangeleerd en modetrends bestudeerd worden.
+    </p>
+    <p>
+      Omdat professionaliteit en kwaliteit hand in hand gaan, worden er enkel producten van L’Oreal Professionnel en
+      Schwarzkopf Professional gebruikt, producten die alleen verkrijgbaar zijn bij de kapper en ook goed verdraagzaam
+      zijn door mensen met een gevoelige huid.
+    </p>
+  </MediaText>
+
+  {notice && (
+    <section class="notice-section" data-until={notice.until}>
+      <div class="container">
+        <div class="notice">
+          <h2 class="marker-heading">{notice.title}</h2>
+          <div class="prose">
+            {notice.paragraphs.map((p) => <p set:html={p} />)}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="home-gallery" aria-label="Foto's van het salon">
+    <Gallery images={galerij} variant="full" />
+  </section>
+
+  <section class="section more-info">
+    <div class="container">
+      <div class="more-info__intro">
+        <h2>Meer informatie</h2>
+        <p>Neem een kijkje tussen onze prijslijst.</p>
+      </div>
+      <div class="more-info__cards">
+        {cards.map((c) => (
+          <a class="info-card" href={c.href}>
+            <Picture src={c.image.src} alt="" widths={[480, 720, 960]} sizes="(max-width: 760px) 100vw, 50vw" formats={['avif', 'webp']} />
+            <span class="info-card__body">
+              <span class="info-card__title">{c.label}</span>
+              <span class="info-card__link marker-heading">{c.link}</span>
+            </span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
-  <ContactBlock />
+  <section class="cta-photo">
+    <Picture class="cta-photo__bg" src={fotos.uithangbord.src} alt="" widths={[640, 1024, 1600, 2200]} sizes="100vw" formats={['avif', 'webp']} />
+    <div class="container container--narrow cta-photo__inner stack">
+      <h2>Alleen het beste is goed genoeg voor onze klanten</h2>
+      <p>
+        Bij ons draait alles om kwaliteit. We gebruiken enkel professionele producten en blijven ons voortdurend
+        bijscholen, zodat jij kunt rekenen op de beste zorg voor jouw haar.
+      </p>
+      <p class="cta-photo__actions"><a class="btn btn--primary" href="/contact/">Afspraak maken</a></p>
+    </div>
+  </section>
 </BaseLayout>
+
+{notice && (
+  <script is:inline>
+    // Tijdelijk bericht verbergen zodra de einddatum voorbij is
+    document.querySelectorAll('[data-until]').forEach(function (el) {
+      var until = new Date(el.getAttribute('data-until') + 'T23:59:59');
+      if (new Date() > until) el.remove();
+    });
+  </script>
+)}
+
+<style>
+  .notice-section { padding-bottom: var(--space-section); }
+  .notice {
+    max-width: 44rem; margin-inline: auto;
+    background: var(--color-bg-alt); border-left: 4px solid var(--color-primary);
+    padding: var(--space-l);
+  }
+  .notice h2 { font-size: var(--text-xl); margin-bottom: var(--space-m); }
+
+  .more-info__intro { text-align: center; margin-bottom: var(--space-l); }
+  .more-info__intro h2 { font-size: var(--text-xxl); margin-bottom: var(--space-s); }
+  .more-info__cards { display: grid; gap: var(--space-m); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .info-card {
+    position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center;
+    aspect-ratio: 1 / 1; text-decoration: none; color: var(--color-dark-contrast);
+  }
+  .info-card :global(picture), .info-card :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+  .info-card :global(img) { object-fit: cover; transition: transform 0.5s; }
+  .info-card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--color-overlay); transition: background-color 0.3s; }
+  .info-card:hover { color: var(--color-dark-contrast); }
+  .info-card:hover :global(img) { transform: scale(1.04); }
+  .info-card:hover::after { background: rgb(20 14 10 / 0.6); }
+  .info-card__body { display: grid; justify-items: center; gap: var(--space-m); }
+  .info-card__title { font-size: var(--text-xxl); font-weight: 700; line-height: 1.1; }
+  .info-card__link { font-family: var(--font-heading); letter-spacing: var(--letter-spacing-small-heading); font-size: var(--text-l); }
+  .info-card__link::before { background: var(--color-dark-contrast); }
+
+  .cta-photo {
+    position: relative; isolation: isolate; overflow: hidden;
+    padding-block: var(--space-section); color: var(--color-dark-contrast); text-align: center;
+  }
+  .cta-photo :global(.cta-photo__bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .cta-photo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--color-overlay); }
+  .cta-photo h2 { font-size: var(--text-xxl); }
+  .cta-photo__actions { margin-top: var(--space-l); }
+
+  @media (max-width: 760px) {
+    .cta-photo h2 { font-size: var(--text-xl); }
+    .more-info__cards { grid-template-columns: 1fr; }
+    .info-card { aspect-ratio: 4 / 3; }
+  }
+</style>

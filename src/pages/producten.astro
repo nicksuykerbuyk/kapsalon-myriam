@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import MediaText from '../components/sections/MediaText.astro';
+import { fotos } from '../data/fotos';
+
+const lede =
+  'In ons salon gebruiken we uitsluitend professionele haarproducten die zorgen voor een mooi én gezond resultaat. We helpen je graag bij het kiezen van de juiste verzorging, ook voor thuisgebruik.';
+---
+
+<BaseLayout title="Producten" description={lede}>
+  <PageHero title="Producten" lede={lede} images={[fotos.kleuren]} button={{ label: 'Afspraak maken', href: '/contact/' }} />
+
+  <MediaText id="producten" eyebrow="Bij ons te verkrijgen" title="Producten" image={fotos.winkelrek} imageSide="left" button={{ label: 'Neem contact op', href: '/contact/' }}>
+    <p>
+      Medavita’s natuurlijke producten bevatten streng geselecteerde plantenextracten en de beste essentiële oliën van
+      over de hele wereld. De kartonnen verpakking oogt niet alleen prestigieus, maar is daarbij bekroond met het
+      milieuvriendelijk FSC-label.
+    </p>
+    <p>
+      De Medavita producten worden zowel klinisch als dermatologisch getest. Hierdoor zijn ze geschikt voor behandelingen
+      tegen roos, sebum, gevoelige hoofdhuid en haarverlies.
+    </p>
+    <p>
+      Daarnaast heeft het gamma een reeks aan specifieke werkingen waaronder talg reguleren, reconstrueren, gladmaken,
+      verzachten en kalmeren, ontgiften, verzorgen en hydrateren, zonbescherming bieden of zijn ze net speciaal voor
+      krullend haar ontwikkeld. Kortom biedt Medavita de oplossing voor vele gebruiksprofielen.
+    </p>
+  </MediaText>
+</BaseLayout>

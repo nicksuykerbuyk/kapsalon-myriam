@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../site.config';
+import logo from '../assets/logo.png';
 
 const current = Astro.url.pathname;
 ---
@@ -7,8 +9,7 @@ const current = Astro.url.pathname;
 <header class="site-header">
   <div class="container site-header__inner">
     <a href="/" class="site-header__logo" aria-label={`${site.name} – naar de homepage`}>
-      <!-- Vervang door het logo van de klant: <img src="/logo.svg" alt="" width="160" height="40" /> -->
-      <span>{site.name}</span>
+      <Image src={logo} alt="" width={40} densities={[1, 2, 4]} loading="eager" />
     </a>
 
     <button class="site-header__toggle" aria-expanded="false" aria-controls="site-nav">
@@ -55,10 +56,11 @@ const current = Astro.url.pathname;
     display: flex; align-items: center; justify-content: space-between; gap: var(--space-m);
     min-height: var(--header-height);
   }
-  .site-header__logo { font-weight: 700; font-size: var(--text-l); text-decoration: none; color: var(--color-text); }
-  .site-nav { display: flex; align-items: center; gap: var(--space-m); }
-  .site-nav ul { display: flex; gap: var(--space-m); list-style: none; padding: 0; }
-  .site-nav ul a { color: var(--color-text); text-decoration: none; font-weight: 500; }
+  .site-header__logo { display: block; flex: none; }
+  .site-header__logo img { width: 40px; height: auto; }
+  .site-nav { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--space-m); }
+  .site-nav ul { flex: 1; display: flex; justify-content: center; gap: var(--space-m); list-style: none; padding: 0; }
+  .site-nav ul a { color: var(--color-text); text-decoration: none; font-size: var(--text-button); }
   .site-nav ul a:hover, .site-nav ul a[aria-current='page'] { color: var(--color-accent); }
 
   .site-header__toggle { display: none; background: none; border: 0; padding: 0.75rem; cursor: pointer; }
@@ -84,6 +86,7 @@ const current = Astro.url.pathname;
       box-shadow: var(--shadow-m);
     }
     .site-nav.is-open { display: flex; }
-    .site-nav ul { flex-direction: column; gap: var(--space-s); }
+    .site-nav ul { flex: none; flex-direction: column; align-items: flex-start; gap: var(--space-s); }
+    .site-nav .btn { margin-top: var(--space-s); }
   }
 </style>

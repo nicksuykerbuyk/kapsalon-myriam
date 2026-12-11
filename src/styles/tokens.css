@@ -1,41 +1,48 @@
 /*
- * Huisstijl per klant.
- * Dit is het enige stijlbestand dat je per klant écht moet aanpassen
- * (vergelijkbaar met de ACSS-instellingen in de blueprint).
- *
- * Lettertypes kies je in astro.config.mjs (fonts). Astro host ze zelf,
- * de cssVariable die je daar opgeeft gebruik je hieronder.
+ * Huisstijl Kapsalon Myriam (overgenomen van de vorige site).
+ * Lettertypes: zie astro.config.mjs (fonts).
  */
 
 :root {
   /* Kleuren */
-  --color-primary: #1f3a5f;
+  /* Donkerbruin uit het logo voor knoppen, zand/beige als accent, lichte grijsbeige voor de footer */
+  --color-primary: #412312;
   --color-primary-contrast: #ffffff;
-  --color-accent: #e07a3f;
-  --color-accent-contrast: #ffffff;
-  --color-text: #1b1b1b;
-  --color-text-muted: #5c5c5c;
+  --color-accent: #c8b299;
+  --color-accent-contrast: #1b1b1b;
+  --color-dark: #1e140e;
+  --color-dark-contrast: #ffffff;
+  --color-overlay: rgb(20 14 10 / 0.5);
+  --color-text: #111111;
+  --color-text-muted: #555555;
   --color-bg: #ffffff;
-  --color-bg-alt: #f4f2ee;
-  --color-border: #e2ded6;
+  --color-bg-alt: #ece8e5;
+  --color-bg-card: #fafafa;
+  --color-bg-soft: #f3f3f3;
+  --color-border: #e5e5e5;
+  --color-frame: #a0784f;
+  --color-tag: #e4e1df;
   --color-success: #2e7d4f;
   --color-error: #b3261e;
 
   /* Lettertypes */
   --font-body: var(--font-brand-body);
-  /* Apart koplettertype? Voeg een tweede font toe met cssVariable '--font-brand-heading' en gebruik die hier. */
-  --font-heading: var(--font-body);
-  --font-weight-heading: 700;
+  --font-heading: var(--font-brand-heading);
+  --font-weight-heading: 400;
+  --letter-spacing-heading: 0.06em;
+  --letter-spacing-small-heading: 0.12em;
   --line-height-body: 1.6;
-  --line-height-heading: 1.15;
+  --line-height-heading: 1.2;
 
   /* Typografische schaal (vloeiend tussen mobiel en desktop) */
+  --text-xs: 0.8125rem;
   --text-s: clamp(0.875rem, 0.85rem + 0.1vw, 0.938rem);
-  --text-m: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --text-l: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-m: 1rem;
+  --text-button: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --text-l: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
   --text-xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
-  --text-xxl: clamp(2rem, 1.6rem + 1.8vw, 3rem);
-  --text-hero: clamp(2.5rem, 1.8rem + 3.2vw, 4.25rem);
+  --text-xxl: clamp(2.25rem, 1.85rem + 1.8vw, 3rem);
+  --text-hero: clamp(2.625rem, 2.1rem + 2.2vw, 3.625rem);
 
   /* Spacing (vloeiend) */
   --space-xs: clamp(0.5rem, 0.45rem + 0.2vw, 0.625rem);
@@ -49,13 +56,14 @@
   --radius-s: 4px;
   --radius-m: 8px;
   --radius-l: 16px;
-  --radius-button: var(--radius-m);
+  --radius-button: 0;
   --shadow-s: 0 1px 3px rgb(0 0 0 / 0.08);
   --shadow-m: 0 8px 24px rgb(0 0 0 / 0.08);
+  --marker-size: 0.75rem;
 
   /* Layout */
-  --container-width: 1200px;
+  --container-width: 1366px;
   --container-narrow: 760px;
-  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
-  --header-height: 76px;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 1.75rem);
+  --header-height: 68px;
 }

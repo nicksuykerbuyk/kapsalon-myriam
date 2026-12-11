@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import { fotos, galerij } from '../data/fotos';
+
+const lede =
+  'Neem hier een kijkje achter de schermen van ons salon en ontdek onze gezellige sfeer en de mogelijkheden, waaronder onze zonnebank.';
+---
+
+<BaseLayout title="Foto’s" description={lede}>
+  <PageHero title="Foto’s" lede={lede} images={[fotos.lachen]} button={{ label: 'Afspraak maken', href: '/contact/' }} />
+
+  <section class="section">
+    <div class="container">
+      <h2 class="fotos__title">Foto’s</h2>
+      <Gallery images={galerij} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .fotos__title { font-size: var(--text-xxl); margin-bottom: var(--space-l); }
+</style>

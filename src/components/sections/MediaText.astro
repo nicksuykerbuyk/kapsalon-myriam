@@ -1,0 +1,61 @@
+---
+/**
+ * Tekst naast een foto in een kader (Over ons, Producten).
+ * De tekst zelf komt in de slot.
+ */
+import { Picture } from 'astro:assets';
+import type { Foto } from '../../data/fotos';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  image: Foto;
+  imageSide?: 'left' | 'right';
+  button?: { label: string; href: string };
+}
+
+const { id, eyebrow, title, image, imageSide = 'right', button } = Astro.props;
+---
+
+<section class="section media-text" id={id}>
+  <div class:list={['container', 'media-text__inner', `media-text__inner--${imageSide}`]}>
+    <div class="media-text__content">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2>{title}</h2>
+      <div class="prose media-text__text"><slot /></div>
+      {button && <p class="media-text__actions"><a class="btn btn--primary" href={button.href}>{button.label}</a></p>}
+    </div>
+    <figure class="media-text__frame">
+      <Picture
+        src={image.src}
+        alt={image.alt}
+        widths={[480, 720, 960, 1280]}
+        sizes="(max-width: 860px) 100vw, 640px"
+        formats={['avif', 'webp']}
+      />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .media-text__inner {
+    display: grid; gap: var(--space-xl); align-items: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .media-text__inner--left .media-text__frame { order: -1; }
+  .media-text__content .eyebrow { margin-bottom: var(--space-m); }
+  .media-text__content h2 { font-size: var(--text-xxl); margin-bottom: var(--space-l); }
+  .media-text__actions { margin-top: var(--space-l); }
+  .media-text__frame {
+    border: 1px solid var(--color-frame); border-radius: var(--radius-m);
+    padding: var(--space-s);
+  }
+  .media-text__frame :global(img) {
+    width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-m);
+  }
+  @media (max-width: 860px) {
+    .media-text__inner { grid-template-columns: 1fr; gap: var(--space-l); }
+    .media-text__inner--left .media-text__frame { order: 0; }
+  }
+</style>

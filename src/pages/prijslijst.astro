@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import { fotos } from '../data/fotos';
+import { prijslijst } from '../data/prijslijst';
+
+// Links de lange lijst (Dames), rechts de rest onder elkaar
+const [eerste, ...rest] = prijslijst;
+const kolommen = [[eerste], rest];
+
+const lede =
+  'Transparantie vinden we belangrijk. Daarom vind je hier een duidelijk overzicht van onze prijzen. Heb je vragen of wil je advies op maat? Dan helpen we je graag verder in het salon.';
+---
+
+<BaseLayout title="Prijslijst" description={lede}>
+  <PageHero title="Prijslijst" lede={lede} images={[fotos.inkom]} button={{ label: 'Afspraak maken', href: '/contact/' }} />
+
+  <section class="section">
+    <div class="container">
+      <div class="prices__intro">
+        <h2>Prijslijst</h2>
+        <a class="btn btn--primary" href="/contact/">Afspraak maken</a>
+      </div>
+
+      <div class="prices">
+        {kolommen.map((kolom) => (
+          <div class="prices__col">
+        {kolom.map((list) => (
+          <article class="price-card" id={list.id}>
+            <h3 class="marker-heading">{list.title}</h3>
+            {list.description && <p class="price-card__desc">{list.description}</p>}
+            <dl class="price-card__list">
+              {list.items.map((item) => (
+                <div class="price-card__row">
+                  <dt>{item.name}</dt>
+                  <dd>{item.price.map((line, i) => <>{i > 0 && <br />}{line}</>)}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prices__intro {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-m);
+    margin-bottom: var(--space-l);
+  }
+  .prices__intro h2 { font-size: var(--text-xxl); }
+  .prices { display: grid; gap: var(--space-m); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .prices__col { display: grid; gap: var(--space-m); }
+  .price-card {
+    background: var(--color-bg-card); border: 1px solid var(--color-border);
+    padding: var(--space-m);
+  }
+  .price-card h3 { font-size: var(--text-xl); margin-bottom: var(--space-m); }
+  .price-card__desc { margin-bottom: var(--space-s); }
+  .price-card__row {
+    display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-m);
+    padding-block: var(--space-s); border-bottom: 1px solid var(--color-border);
+  }
+  .price-card__row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .price-card__row dd { margin: 0; text-align: right; flex: 0 1 auto; max-width: 65%; }
+  @media (max-width: 860px) {
+    .prices { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .price-card__row { flex-direction: column; gap: 0.15rem; }
+    .price-card__row dd { text-align: left; max-width: none; font-weight: 600; }
+  }
+</style>

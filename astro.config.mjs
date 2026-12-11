@@ -19,7 +19,7 @@ export default defineConfig({
   adapter: cloudflare({ imageService: 'compile' }),
   integrations: [
     sitemap({
-      filter: (page) => !['/bedankt/', '/privacy/', '/404/'].some((p) => page.endsWith(p)),
+      filter: (page) => !['/privacy/', '/404/'].some((p) => page.endsWith(p)),
     }),
   ],
 
@@ -36,20 +36,20 @@ export default defineConfig({
    */
   fonts: [
     {
-      // Standaard: Inter (variabel), lokaal uit het npm-pakket @fontsource-variable/inter.
+      // Koppen: Aminute, zoals op de vorige site.
       provider: fontProviders.local(),
-      name: 'Inter',
-      cssVariable: '--font-brand-body',
+      name: 'Aminute',
+      cssVariable: '--font-brand-heading',
       fallbacks: ['system-ui', 'sans-serif'],
-      options: {
-        variants: [
-          {
-            weight: '100 900',
-            style: 'normal',
-            src: ['./node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'],
-          },
-        ],
-      },
+      options: { variants: [{ weight: '400', style: 'normal', src: ['./src/assets/fonts/aminute.woff2'] }] },
+    },
+    {
+      // Lopende tekst: Helvetica, zoals op de vorige site.
+      provider: fontProviders.local(),
+      name: 'Helvetica',
+      cssVariable: '--font-brand-body',
+      fallbacks: ['Arial', 'sans-serif'],
+      options: { variants: [{ weight: '400', style: 'normal', src: ['./src/assets/fonts/helvetica.woff2'] }] },
     },
   ],
 });

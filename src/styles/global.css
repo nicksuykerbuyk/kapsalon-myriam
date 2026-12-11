@@ -32,11 +32,12 @@ h1, h2, h3, h4 {
   font-family: var(--font-heading);
   font-weight: var(--font-weight-heading);
   line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
   text-wrap: balance;
 }
 h1 { font-size: var(--text-xxl); }
 h2 { font-size: var(--text-xl); }
-h3 { font-size: var(--text-l); }
+h3 { font-size: var(--text-l); letter-spacing: var(--letter-spacing-small-heading); }
 p { text-wrap: pretty; }
 a { color: var(--color-primary); text-underline-offset: 0.15em; }
 a:hover { color: var(--color-accent); }
@@ -55,7 +56,10 @@ a:hover { color: var(--color-accent); }
 .section--primary { background: var(--color-primary); color: var(--color-primary-contrast); }
 .section--primary a { color: inherit; }
 .stack > * + * { margin-top: var(--stack-space, var(--space-m)); }
-.eyebrow { font-size: var(--text-s); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); }
+.eyebrow { font-size: var(--text-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text); }
+/* Kop met een klein bruin vierkantje ervoor (zoals op de vorige site) */
+.marker-heading { display: flex; align-items: center; gap: 0.9em; }
+.marker-heading::before { content: ''; flex: none; width: var(--marker-size); height: var(--marker-size); background: var(--color-primary); }
 
 /* Knoppen */
 .btn {
@@ -63,12 +67,13 @@ a:hover { color: var(--color-accent); }
   padding: 0.8em 1.5em;
   border: 2px solid transparent;
   border-radius: var(--radius-button);
-  font-weight: 600; line-height: 1.2; text-decoration: none;
+  font-weight: 400; line-height: 1.2; text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
-.btn--primary { background: var(--color-accent); color: var(--color-accent-contrast); }
-.btn--primary:hover { background: color-mix(in srgb, var(--color-accent) 85%, black); color: var(--color-accent-contrast); }
+.btn { min-width: 12.5rem; padding: 0.75em 2em; font-size: var(--text-button); }
+.btn--primary { background: var(--color-primary); color: var(--color-primary-contrast); }
+.btn--primary:hover { background: color-mix(in srgb, var(--color-primary) 80%, white); color: var(--color-primary-contrast); }
 .btn--outline { border-color: currentColor; color: inherit; background: transparent; }
 .btn--outline:hover { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-contrast); }
 

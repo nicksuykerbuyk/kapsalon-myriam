@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import MediaText from '../components/sections/MediaText.astro';
+import { fotos } from '../data/fotos';
+
+const lede =
+  'Ik ben Myriam en samen met mijn collega Cindy verwelkomen we je met plezier in ons salon in Essen. We blijven ons voortdurend bijscholen om jou de beste service en de nieuwste haartrends te kunnen bieden. Persoonlijke aandacht en professioneel advies staan bij ons altijd centraal.';
+---
+
+<BaseLayout title="Over ons" description={lede}>
+  <PageHero title="Over Kapsalon Myriam" lede={lede} images={[fotos.uithangbord]} button={{ label: 'Afspraak maken', href: '/contact/' }} />
+
+  <MediaText eyebrow="Over ons" title="Wie zijn wij" image={fotos.scharen} imageSide="left" button={{ label: 'Reserveren', href: '/contact/' }}>
+    <p>Kapsalon Myriam Raymakers is al verschillende jaren een gekende zaak in Essen.</p>
+    <p>
+      Klanten worden er vriendelijk ontvangen en professioneel behandeld. Myriam vindt het belangrijk dat het team op de
+      hoogte is en blijft van de nieuwste haartrends en volgt daarom samen met Cindy elk jaar verschillende cursussen waar
+      nieuwe technieken aangeleerd en modetrends bestudeerd worden.
+    </p>
+    <p>
+      Omdat professionaliteit en kwaliteit hand in hand gaan, worden er enkel producten van L’Oreal Professionnel en
+      Schwarzkopf Professional gebruikt, producten die alleen verkrijgbaar zijn bij de kapper en ook goed verdraagzaam
+      zijn door mensen met een gevoelige huid.
+    </p>
+  </MediaText>
+</BaseLayout>

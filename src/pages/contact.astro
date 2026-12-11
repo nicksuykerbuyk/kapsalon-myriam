@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import { fotos } from '../data/fotos';
+import { site } from '../site.config';
+
+const { contact, openingHours, googleRating } = site;
+const lede =
+  'Momenteel zijn er géén lange wachttijden bij ons. Je kan dus met een gerust hart je afspraak inplannen en bent snel welkom.';
+
+// Belgisch gsm-nummer (0478…) naar internationaal formaat voor WhatsApp (32478…)
+const whatsappIntl = contact.whatsapp.replace(/\D/g, '').replace(/^0/, '32');
+const whatsappDisplay = `+32 ${contact.whatsapp.replace(/^0/, '').replace(/\s+/g, ' ')}`;
+const address = `${contact.address.street}, ${contact.address.postalCode} ${contact.address.city}`;
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Kapsalon Myriam, ${address}`)}`;
+---
+
+<BaseLayout title="Contact" description={lede}>
+  <PageHero title="Afspraak maken" lede={lede} images={[fotos.wasplaatsen]} />
+
+  <section class="section">
+    <div class="container contact">
+      <div class="contact__col">
+        <h2 class="marker-heading">Maak je afspraak</h2>
+        <p>
+          De makkelijkste manier om een afspraak in te plannen is door te bellen naar de vaste lijn of een berichtje te
+          sturen via WhatsApp.
+        </p>
+        <ul class="contact__list">
+          <li>
+            <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" /></svg>
+              <span><span class="sr-only">Bel </span>{contact.phone}</span>
+            </a>
+          </li>
+          <li>
+            <a href={`https://wa.me/${whatsappIntl}`} target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z" /></svg>
+              <span><span class="sr-only">WhatsApp </span>{whatsappDisplay}</span>
+            </a>
+          </li>
+          <li>
+            <a href={mapsUrl} target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" /></svg>
+              <span><span class="sr-only">Route naar </span>{address}</span>
+            </a>
+          </li>
+        </ul>
+        {googleRating && (
+          <p class="contact__rating">
+            <span class="contact__score"><span aria-hidden="true">★</span> {googleRating}</span> op Google
+          </p>
+        )}
+      </div>
+
+      <div class="contact__col">
+        <h2 class="marker-heading">Openingsuren</h2>
+        <dl class="contact__hours">
+          {openingHours.map((o) => (
+            <div><dt>{o.day}:</dt> <dd>{o.hours}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact { display: grid; gap: var(--space-xl); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact h2 { font-size: var(--text-xl); margin-bottom: var(--space-m); }
+  .contact__list { list-style: none; padding: 0; margin-top: var(--space-m); display: grid; gap: var(--space-s); max-width: 24rem; }
+  .contact__list a {
+    display: flex; align-items: center; gap: var(--space-s);
+    padding: var(--space-s) var(--space-m); background: var(--color-bg-soft);
+    color: var(--color-text); text-decoration: none; font-size: var(--text-l);
+    transition: background-color 0.2s;
+  }
+  .contact__list a:hover { background: var(--color-tag); color: var(--color-text); }
+  .contact__list svg { flex: none; width: 1.25rem; height: 1.25rem; fill: currentColor; }
+  .contact__rating { margin-top: var(--space-m); display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-s); }
+  .contact__score { background: var(--color-tag); border-radius: var(--radius-m); padding: 0.2em 0.7em; }
+  .contact__score span { color: var(--color-frame); }
+  .contact__hours { display: grid; gap: var(--space-s); font-size: var(--text-l); }
+  .contact__hours dt, .contact__hours dd { display: inline; margin: 0; }
+  @media (max-width: 860px) {
+    .contact { grid-template-columns: 1fr; gap: var(--space-l); }
+  }
+</style>
