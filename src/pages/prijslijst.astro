@@ -33,7 +33,7 @@ const lede =
               {list.items.map((item) => (
                 <div class="price-card__row">
                   <dt>{item.name}</dt>
-                  <dd>{item.price.map((line, i) => <>{i > 0 && <br />}{line}</>)}</dd>
+                  <dd>{item.price.map((line, i) => <>{i > 0 && <br />}{line.replace(/€ /g, "€\u00a0")}</>)}</dd>
                 </div>
               ))}
             </dl>
