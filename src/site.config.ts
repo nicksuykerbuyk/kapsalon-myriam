@@ -5,6 +5,8 @@
 export const site = {
   /** Volledige URL zonder slash op het einde (nodig voor sitemap en canonical links) */
   url: 'https://kapsalonmyriam.be',
+  /** false zolang het domein nog naar de oude WordPress-site wijst: de klikronde test dan previewUrl. Bij de livegang weghalen. */
+  live: false,
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
   previewUrl: 'https://kapsalon-myriam.nick-c6f.workers.dev',
   name: 'Kapsalon Myriam',
