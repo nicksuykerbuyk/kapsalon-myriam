@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { site } from '../site.config';
+import { needsConsent } from '../lib/consent';
 import { prijslijst } from '../data/prijslijst';
 import logo from '../assets/logo.png';
 
@@ -50,7 +51,7 @@ const prijsLinks = prijslijst.filter((l) => ['dames', 'heren', 'krullen'].includ
   <div class="site-footer__bottom">
     <div class="container">
       <p>
-        Copyright © {year} • {site.name} – <a href="/privacy/">Privacyverklaring</a><br />
+        Copyright © {year} • {site.name} – <a href="/privacy/">Privacyverklaring</a>{needsConsent && <> – <button type="button" class="footer-cookie-btn" data-cookie-settings>Cookie-instellingen</button></>}<br />
         <a href="https://billiebranding.be" target="_blank" rel="noopener">Website laten maken door Billie Branding</a>
       </p>
     </div>
@@ -84,4 +85,5 @@ const prijsLinks = prijslijst.filter((l) => ['dames', 'heren', 'krullen'].includ
     .site-footer__nav { grid-template-columns: 1fr 1fr; }
     .site-footer__nav > div:last-child { grid-column: 1 / -1; }
   }
+  .footer-cookie-btn { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; }
 </style>
